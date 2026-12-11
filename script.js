@@ -1,5 +1,5 @@
 
-const DATA_URL = "./data/matches.json";
+const DATA_URL = "./Data/matches.json";
 
 let tournamentData = null;
 let selectedTeam = null;
