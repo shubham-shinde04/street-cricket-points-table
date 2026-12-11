@@ -1,25 +1,25 @@
 
-# 🏏 Street Premier League 2026
+# 🏏 StreetLeague - Cricket Points Table
 
-A responsive cricket tournament points table built using
-HTML, CSS and Vanilla JavaScript.
+A responsive Street Cricket Tournament Points Table built using HTML, CSS, JavaScript and JSON.
 
 ## Features
 
-- Five fictional cricket teams.
-- JSON-based match results.
+- 5 fictional cricket teams.
+- 9 sample matches with runs scored.
 - Automatic points table calculation.
-- Matches Played, Won, Lost, Tied and Points.
-- Run Difference calculation.
-- Automatic sorting by Points, Run Difference and Team Name.
-- Incomplete matches marked as No Data.
+- Win = 2 points, Tie = 1 point, Loss = 0 points.
+- Automatic run difference calculation.
+- Sorting by points, run difference and team name.
+- Incomplete matches are marked as No Data.
 - Teams without matches display No Data.
-- Two-step visitor welcome popup.
+- Two-step nickname and favourite team popup.
 - Favourite team highlighting.
 - Browser localStorage for visitor preferences.
-- Mobile-friendly responsive design.
+- Responsive mobile-friendly design.
+- JSON-based match data. Update matches.json without changing JavaScript.
 
-## Tech Stack
+## Technologies Used
 
 - HTML5
 - CSS3
@@ -29,36 +29,37 @@ HTML, CSS and Vanilla JavaScript.
 
 ## How to Run
 
-1. Clone this repository.
-2. Open the project in VS Code.
+1. Clone or download this repository.
+2. Open the project in Visual Studio Code.
 3. Install the Live Server extension.
 4. Right-click index.html.
 5. Select Open with Live Server.
 
-The website loads match results from:
-`data/matches.json`
-
-Edit the JSON file to update match results.
-No JavaScript changes are required.
+The application fetches tournament data from Data/matches.json.
 
 ## AI Tools Used
 
-- Claude Code
-- GitHub Copilot
 - ChatGPT
+- GitHub Copilot
 
-## What I Checked Myself
+## One Thing I Checked and Fixed Myself
 
-I manually checked the points calculation, sorting order,
-incomplete match handling, and the favourite team selection.
+I tested the incomplete match scenario to ensure that an empty score is treated as No Data instead of zero. I also verified that incomplete matches do not affect team statistics or points.
 
-I also verified that a missing score is never treated as zero
-and that a team with no matches displays No Data.
+## Data Update
+
+To update the tournament, edit Data/matches.json.
+
+The points table, match results and statistics are recalculated automatically without changing the JavaScript code.
+
+## Scoring Rules
+
+| Result | Points |
+|---|---:|
+| Win | 2 |
+| Tie | 1 |
+| Loss | 0 |
 
 ## Author
 
 Shubham Shinde
-
-## License
-
-This project was created as an internship assessment exercise.

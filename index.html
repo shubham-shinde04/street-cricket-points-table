@@ -2,242 +2,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#091321">
-  <meta name="description" content="Street Premier League 2026 - Live cricket tournament points table and match results.">
-  <title>Street Premier League | Season 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Street Cricket Tournament Points Table">
+    <title>Street League | Cricket Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Welcome Popup -->
-  <div class="welcome-overlay" id="welcomeOverlay">
-    <div class="welcome-card">
-      <div class="welcome-logo">SPL<span>26</span></div>
-      <div class="step-indicator">
-        <span class="step-dot active" id="dot1"></span>
-        <span class="step-dot" id="dot2"></span>
-      </div>
-
-      <div id="stepOne">
-        <p class="eyebrow">WELCOME TO THE LEAGUE</p>
-        <h1>GAME ON.<br><span>CHAMPION!</span></h1>
-        <p class="welcome-description">
-          Join the Street Premier League experience.
-          Let's get to know you first.
-        </p>
-        <label for="nickname">YOUR NICKNAME</label>
-        <input type="text" id="nickname" maxlength="20"
-          placeholder="Enter your nickname..." autocomplete="off">
-        <button class="primary-btn" id="nextBtn">
-          CONTINUE <span>→</span>
-        </button>
-        <p class="error-message" id="nicknameError"></p>
-      </div>
-
-      <div id="stepTwo" hidden>
-        <p class="eyebrow">ONE LAST THING</p>
-        <h1>PICK YOUR<br><span>TEAM!</span></h1>
-        <p class="welcome-description">
-          Which team are you supporting this season?
-        </p>
-        <div class="team-options" id="teamOptions"></div>
-        <button class="primary-btn" id="startBtn">
-          ENTER TOURNAMENT <span>→</span>
-        </button>
-        <p class="error-message" id="teamError"></p>
-        <button class="back-btn" id="backBtn">← Go back</button>
-      </div>
-
-      <p class="privacy-note">
-        Your preferences stay in this browser only.
-      </p>
-    </div>
-  </div>
-
-  <!-- Main Website -->
-  <div class="site-wrapper" id="mainWebsite" hidden>
-
     <header class="navbar">
-      <a href="#" class="brand">
-        <span class="brand-icon">S</span>
-        <span>STREET<span class="brand-gold"> PREMIER</span><small>LEAGUE 2026</small></span>
-      </a>
-      <div class="nav-right">
-        <span class="live-dot"></span>
-        <span class="season-label">SEASON 2026</span>
-        <button class="profile-btn" id="profileBtn">?</button>
-      </div>
+        <div class="brand">
+            <div class="brand-icon">🏏</div>
+            <div>
+                <h2>STREET<span>LEAGUE</span></h2>
+                <small>CRICKET CHAMPIONSHIP</small>
+            </div>
+        </div>
+        <div class="season">SEASON 2026</div>
     </header>
 
     <main class="container">
 
-      <!-- Hero -->
-      <section class="hero">
-        <div class="hero-content">
-          <p class="eyebrow"><span class="live-dot"></span> THE GAME IS ON</p>
-          <h1>EVERY RUN<br>COUNTS<span>.</span></h1>
-          <p class="hero-description">
-            Five teams. One championship.
-            Follow every run, every win and every moment.
-          </p>
-          <a href="#pointsTable" class="hero-btn">
-            VIEW POINTS TABLE <span>↓</span>
-          </a>
-        </div>
-        <div class="hero-decoration">
-          <div class="hero-circle">
-            <div class="hero-circle-inner">
-              <span>🏆</span>
-              <strong>SPL</strong>
-              <small>CHAMPIONSHIP</small>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="live-label">● TOURNAMENT DASHBOARD</span>
+                <h1>Street Cricket<br><span>Points Table</span></h1>
+                <p>Every run matters. Every match counts.</p>
             </div>
-          </div>
-          <span class="deco-text">PLAY WITH PASSION</span>
-        </div>
-      </section>
+            <div class="hero-ball">🏏</div>
+        </section>
 
-      <!-- Greeting -->
-      <div class="welcome-strip">
-        <div>
-          <span class="greeting-small">WELCOME TO THE LEAGUE</span>
-          <h2>Hey, <span id="userName">Player</span>! 👋</h2>
-          <p>Supporting <strong id="userTeam">Your Team</strong> this season.</p>
-        </div>
-        <div class="fan-badge">⭐ <span>TEAM FAN</span></div>
-      </div>
-
-      <!-- Stats -->
-      <section class="stats-grid">
-        <article class="stat-card">
-          <span class="stat-icon">🏏</span>
-          <span class="stat-label">TOTAL MATCHES</span>
-          <strong id="totalMatches">09</strong>
-          <small>Scheduled matches</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">🏆</span>
-          <span class="stat-label">TOTAL TEAMS</span>
-          <strong id="totalTeams">05</strong>
-          <small>Competing teams</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">✓</span>
-          <span class="stat-label">COMPLETED</span>
-          <strong id="completedMatches">08</strong>
-          <small>Valid match results</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">◷</span>
-          <span class="stat-label">NO DATA</span>
-          <strong id="pendingMatches">01</strong>
-          <small>Incomplete results</small>
-        </article>
-      </section>
-
-      <!-- Points Table -->
-      <section class="section" id="pointsTable">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">THE RACE TO THE TOP</p>
-            <h2>POINTS <span>TABLE</span></h2>
-            <p class="section-description">
-              Current team standings and performance.
-            </p>
-          </div>
-          <span class="table-season">2026 SEASON</span>
-        </div>
-
-        <div class="table-card">
-          <div class="table-top">
+        <section class="welcome-bar">
             <div>
-              <span class="live-dot"></span>
-              <strong>LEAGUE STANDINGS</strong>
+                <h3>Welcome, <span id="visitorName">Guest</span>!</h3>
+                <p id="favouriteMessage">Select your favourite team.</p>
             </div>
-            <span class="updated-label">JSON DATA</span>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>POS</th>
-                  <th>TEAM</th>
-                  <th>MP</th>
-                  <th>W</th>
-                  <th>L</th>
-                  <th>T</th>
-                  <th>PTS</th>
-                  <th>RD</th>
-                </tr>
-              </thead>
-              <tbody id="pointsBody">
-                <tr><td colspan="8">Loading standings...</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="table-legend">
-            <span>MP: Matches Played</span>
-            <span>W: Won</span>
-            <span>L: Lost</span>
-            <span>T: Tied</span>
-            <span>PTS: Points</span>
-            <span>RD: Run Difference</span>
-          </div>
-        </div>
-        <p class="highlight-note">
-          ★ Your favourite team is highlighted.
-        </p>
-      </section>
+            <button id="changeProfile" class="change-btn">Edit Profile</button>
+        </section>
 
-      <!-- Match Results -->
-      <section class="section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">ON THE FIELD</p>
-            <h2>MATCH <span>RESULTS</span></h2>
-            <p class="section-description">
-              All tournament fixtures and scores.
-            </p>
-          </div>
-          <span class="table-season">ALL MATCHES</span>
-        </div>
-        <div class="matches-grid" id="matchesGrid">
-          <p>Loading matches...</p>
-        </div>
-      </section>
+        <section class="section-heading">
+            <div>
+                <span class="eyebrow">TOURNAMENT OVERVIEW</span>
+                <h2>Team Standings</h2>
+            </div>
+            <span class="team-count">05 TEAMS</span>
+        </section>
 
-      <!-- Rules -->
-      <section class="rules-card">
-        <div>
-          <p class="eyebrow">KNOW THE GAME</p>
-          <h2>TOURNAMENT <span>RULES</span></h2>
-        </div>
-        <div class="rules-grid">
-          <div><strong>02</strong><span>Points for a Win</span></div>
-          <div><strong>01</strong><span>Point for a Tie</span></div>
-          <div><strong>00</strong><span>Points for a Loss</span></div>
-          <div><strong>RD</strong><span>Runs Scored - Runs Conceded</span></div>
-        </div>
-        <p class="rules-footnote">
-          Incomplete matches and teams without match records are excluded
-          from calculations. Missing scores are never treated as zero.
-        </p>
-      </section>
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>🏆</span>
+                <p>Total Teams</p>
+                <h2 id="totalTeams">05</h2>
+            </div>
+            <div class="stat-card">
+                <span>🏏</span>
+                <p>Total Matches</p>
+                <h2 id="totalMatches">09</h2>
+            </div>
+            <div class="stat-card">
+                <span>✓</span>
+                <p>Completed</p>
+                <h2 id="completedMatches">08</h2>
+            </div>
+            <div class="stat-card">
+                <span>⌛</span>
+                <p>Pending Data</p>
+                <h2 id="pendingMatches">01</h2>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div class="table-heading">
+                <div>
+                    <span class="eyebrow">OFFICIAL RANKINGS</span>
+                    <h2>Points Table</h2>
+                </div>
+                <span class="updated-label">LIVE DATA</span>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>TEAM</th>
+                            <th>MP</th>
+                            <th>W</th>
+                            <th>L</th>
+                            <th>T</th>
+                            <th>PTS</th>
+                            <th>RUN DIFF</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pointsTable">
+                        <tr>
+                            <td colspan="8">Loading tournament data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span>MP: Matches Played</span>
+                <span>W: Won</span>
+                <span>L: Lost</span>
+                <span>T: Tied</span>
+                <span>PTS: Points</span>
+                <span>RD: Run Difference</span>
+            </div>
+        </section>
+
+        <section class="matches-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MATCH CENTRE</span>
+                    <h2>Match Results</h2>
+                </div>
+            </div>
+            <div id="matchesContainer" class="matches-grid"></div>
+        </section>
+
+        <section class="rules-section">
+            <h3>🏆 Tournament Rules</h3>
+            <div class="rules-grid">
+                <p>Win <strong>2 Points</strong></p>
+                <p>Tie <strong>1 Point</strong></p>
+                <p>Loss <strong>0 Points</strong></p>
+                <p>Ranking: Points → Run Difference → Team Name</p>
+            </div>
+        </section>
 
     </main>
 
-    <footer class="footer">
-      <div class="footer-brand">STREET PREMIER LEAGUE <span>2026</span></div>
-      <p>Built for the love of cricket. 🏏</p>
-      <small>© 2026 Street Premier League. Made for the game.</small>
+    <footer>
+        <p>© 2026 StreetLeague Championship. Built with HTML, CSS & JavaScript.</p>
+        <small>Powered by passion for cricket 🏏</small>
     </footer>
 
-  </div>
+    <!-- Two-step profile popup -->
+    <div id="profileModal" class="modal">
+        <div class="modal-card">
+            <div class="modal-logo">🏏</div>
 
-  <script src="script.js"></script>
+            <div id="stepOne">
+                <span class="eyebrow">WELCOME TO STREETLEAGUE</span>
+                <h2>What should we<br>call you?</h2>
+                <p>Enter your nickname to get started.</p>
+                <input type="text" id="nicknameInput"
+                       placeholder="Enter your nickname"
+                       maxlength="20">
+                <button id="nextButton" class="primary-btn">Continue →</button>
+                <small id="nameError" class="error"></small>
+            </div>
+
+            <div id="stepTwo" hidden>
+                <span class="eyebrow">ONE LAST STEP</span>
+                <h2>Choose your<br>favourite team</h2>
+                <p>Which team are you supporting?</p>
+                <select id="teamSelect">
+                    <option value="">Select your team</option>
+                </select>
+                <button id="finishButton" class="primary-btn">
+                    View Points Table →
+                </button>
+                <small id="teamError" class="error"></small>
+                <button id="backButton" class="back-btn">← Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
