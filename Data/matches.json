@@ -1,0 +1,77 @@
+
+{
+  "tournament": "Street Premier League",
+  "season": "2026",
+  "teams": [
+    { "id": "t1", "name": "Royal Strikers", "short": "RS", "color": "#F4B942" },
+    { "id": "t2", "name": "Thunder Kings", "short": "TK", "color": "#4D9FFF" },
+    { "id": "t3", "name": "Super Warriors", "short": "SW", "color": "#EF6868" },
+    { "id": "t4", "name": "Power Hitters", "short": "PH", "color": "#45C99A" },
+    { "id": "t5", "name": "Rising Stars", "short": "RZ", "color": "#B18AFF" }
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "team1": "t1",
+      "team2": "t2",
+      "score1": 120,
+      "score2": 95
+    },
+    {
+      "id": 2,
+      "team1": "t3",
+      "team2": "t4",
+      "score1": 88,
+      "score2": 88
+    },
+    {
+      "id": 3,
+      "team1": "t1",
+      "team2": "t3",
+      "score1": 105,
+      "score2": 110
+    },
+    {
+      "id": 4,
+      "team1": "t2",
+      "team2": "t4",
+      "score1": 130,
+      "score2": 100
+    },
+    {
+      "id": 5,
+      "team1": "t1",
+      "team2": "t4",
+      "score1": 98,
+      "score2": 90
+    },
+    {
+      "id": 6,
+      "team1": "t2",
+      "team2": "t3",
+      "score1": 105,
+      "score2": 115
+    },
+    {
+      "id": 7,
+      "team1": "t3",
+      "team2": "t1",
+      "score1": 92,
+      "score2": 100
+    },
+    {
+      "id": 8,
+      "team1": "t4",
+      "team2": "t2",
+      "score1": 110,
+      "score2": 110
+    },
+    {
+      "id": 9,
+      "team1": "t1",
+      "team2": "t2",
+      "score1": 75,
+      "score2": null
+    }
+  ]
+}
