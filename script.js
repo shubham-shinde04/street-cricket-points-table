@@ -143,12 +143,6 @@ function showWelcomePopup() {
   });
 
   $("startBtn").addEventListener("click", savePreferences);
-
-  $("profileBtn").addEventListener("click", () => {
-    localStorage.removeItem("splNickname");
-    localStorage.removeItem("splFavouriteTeam");
-    location.reload();
-  });
 }
 
 function goToStepTwo() {
@@ -234,8 +228,36 @@ function enterTournament() {
   $("profileBtn").textContent =
     nickname.charAt(0).toUpperCase();
 
+  // Enable nickname change
+  $("profileBtn").onclick = changeNickname;
+
   renderPointsTable();
   renderMatchResults();
+}
+
+// Change nickname without changing favourite team
+function changeNickname() {
+  const newName = prompt("Enter your new nickname:", nickname);
+
+  if (newName === null) return;
+
+  const cleanName = newName.trim();
+
+  if (!cleanName) {
+    alert("Please enter a valid nickname.");
+    return;
+  }
+
+  nickname = cleanName.slice(0, 20);
+
+  localStorage.setItem("splNickname", nickname);
+
+  $("userName").textContent = nickname;
+
+  $("profileBtn").textContent =
+    nickname.charAt(0).toUpperCase();
+
+  alert("Nickname updated successfully!");
 }
 
 // Create initial statistics for every team
